@@ -1,0 +1,1026 @@
+/* Section separator */
+.section-sep {
+    border: 0;
+    height: 1px;
+    background: rgb(36, 135, 233);
+    margin: 32px auto;
+    width: 80%;
+}
+
+/* Page base */
+body {
+    font-family: Inter, Arial, sans-serif;
+    margin: 0;
+    padding: 28px;
+    background-color: #f5f5f5; /* light background for contrast */
+    color: black;
+    text-align: center;
+}
+
+h1, h2 {
+    color: black;
+    margin-bottom: 16px;
+}
+
+p {
+    color: black;
+    line-height: 1.6;
+}
+
+/* Center lists as blocks but keep items left-aligned */
+ul, ol {
+    display: inline-block;
+    text-align: left;
+    margin: 0 auto 16px;
+    padding-left: 20px;
+}
+
+/* Limit content width */
+div {
+    max-width: 600px;
+    margin: 0 auto 18px;
+}
+
+/* Profile / banner image rounded */
+img {
+    display: block;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Contact and info spacing */
+.contact p, .info p {
+    margin: 8px 0;
+}
+
+/* FontAwesome icons inherit text color */
+.fab, .fas { color: inherit; }
+
+/* Project item separators */
+.projects li + li {
+    border-top: 1px solid rgba(36, 135, 233, 0.5);
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+/* Section backgrounds with visible text */
+.info {
+    background: #02afff;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    color: black;
+}
+
+.favorites {
+    background: #02afff;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    color: black;
+}
+
+.projects-section {
+    background: #02afff; 
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    color: black;
+}
+
+.achievements-section {
+    background: #02afff; 
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    color: black;
+}
+
+.achievements-section .achievement-card h3 {
+    color: #000 !important;
+}
+
+
+.contact {
+    background: #02afff;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    color: black;
+}
+
+/* Slight lift effect */
+.info, .favorites, .projects-section, .contact {
+    box-shadow: 0 6px 20px rgba(36, 135, 233, 0.5);
+}
+
+/* Navigation styling */
+
+nav {
+    display: flex;
+    justify-content: flex-end; /* moves buttons to the right */
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #02afff;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+nav a.active {
+    color: #02afff;
+    text-decoration: underline;
+}
+nav a:hover {
+    color: #63ceff;
+}
+
+#content {
+    animation: fadeSlide 0.4s ease;
+}
+
+/* Animation keyframes */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.navbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    padding: 16px 24px;
+    background: #f5f5f5;
+    border-bottom: 4px solid rgb(36, 135, 233);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* subtle lift */
+    border-radius: 12px; /* soft edges */
+}
+
+.navbar a {
+    position: relative;
+    text-decoration: none;
+    padding: 10px 18px;
+    color: #000;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.navbar a:hover {
+    color: rgb(36, 135, 233);
+}
+
+/* Active tab looks “opened” */
+.navbar a.active {
+    font-weight: 700;
+    color: rgb(36, 135, 233);
+    background: white;
+    border: 2px solid rgb(36, 135, 233);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 -4px 12px rgba(36, 135, 233, 0.4);
+}
+
+/* Smooth page animation */
+#content {
+    animation: fadeSlide 0.35s ease;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.navbar {
+    position: relative;
+}
+
+.nav-line {
+    position: absolute;
+    bottom: 0;
+    height: 4px;
+    width: 0;
+    background: #02afff;
+    border-radius: 4px;
+    transition: all 0.35s ease;
+}
+.nav-separator {
+    border: 1;
+    height: 2px;
+    background: #02afff; /* blue line */
+    margin: 0 0 24px 0; /* space below line */
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    /* Navbar wraps to multiple lines */
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center; /* center tabs on mobile */
+        padding: 12px;
+    }
+
+    /* Navbar links take full width or auto-fit nicely */
+    .navbar a {
+        flex: 1 1 45%; /* grow/shrink, 45% width */
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    /* Adjust icons and text size */
+    .navbar a i {
+        font-size: 1rem;
+        margin-right: 4px;
+    }
+
+    /* Reduce section padding on mobile */
+    .info, .favorites, .projects-section, .contact {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    /* Reduce page margins */
+    body {
+        padding: 16px;
+    }
+
+    /* Profile image smaller */
+    img {
+        width: 150px;
+        height: 150px;
+    }
+}
+section {
+    min-height: 80vh; /* 80% of viewport height */
+}
+section {
+    position: absolute;
+    top: 60px; /* adjust if you have navbar */
+    left: 0;
+    right: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+section.active {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+}
+
+/* ===== PROJECTS ===== */
+.projects-section {
+    animation: fadeSlide 0.5s ease;
+    background: transparent; /* remove section background */
+    box-shadow: none;
+    padding: 20px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    background: var(--card-bg, #fff); /* single background */
+    padding: 40px 22px 22px 22px; /* extra top padding to avoid badge overlap */
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(91, 2, 255, 0.25); /* glow per card */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 250px; /* uniform height */
+}
+
+body.dark-mode .project-card {
+    background: #e7e7e7;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(91, 2, 255, 0.35);
+}
+
+.project-card h3 {
+    margin-top: 10px;
+}
+
+.tech {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5b02ff;
+    margin: 10px 0;
+}
+
+.learning {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.project-buttons {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #5b02ff;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: #4300c8;
+}
+
+.btn.outline {
+    background: transparent;
+    border: 2px solid #5b02ff;
+    color: #5b02ff;
+}
+
+.btn.outline:hover {
+    background: #5b02ff;
+    color: #fff;
+}
+
+/* Status badges */
+.status {
+    position: absolute;
+    top: 10px; /* slightly lower to avoid overlap */
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Status colors */
+.completed {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.in-progress {
+    background: #f1c40f;
+    color: #000;
+}
+
+/* Page animation */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+body {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark mode */
+body.dark-mode {
+    background-color: #000000;
+    color: #f1f1f1;
+}
+
+body.dark-mode .navbar a {
+    color: #f1f1f1;
+}
+
+body.dark-mode #darkModeToggle {
+    color: #000000;
+}
+body.dark-mode {
+    background-color: #121212;
+    color: #000000;
+}
+
+body.dark-mode .navbar a {
+    color: #f1f1f1;
+}
+
+body.dark-mode .info,
+body.dark-mode .favorites,
+body.dark-mode .projects-section,
+body.dark-mode .contact {
+    background-color: 007acc; /* dark background for sections */
+    color: #000000; /* white/light text */
+}
+
+/* Optional: change nav active */
+body.dark-mode .navbar a.active {
+    background-color: #f1f1f1;
+    color: #63ceff;
+}
+body.dark-mode .navbar {
+    background-color: #1f1f1f;  /* dark background for navbar */
+    border-bottom: 4px solid #63ceff; /* optional: make the border stand out */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5); /* stronger lift for contrast */
+}
+
+/* Dark mode nav links */
+body.dark-mode .navbar a {
+    color: #f1f1f1; /* light text for links */
+}
+
+/* Active tab in dark mode */
+body.dark-mode .navbar a.active {
+    background-color: #2c2c2c; /* slightly lighter than navbar for contrast */
+    color: #63ceff; /* accent color */
+    border: 2px solid #63ceff;
+    border-bottom: none;
+}
+body.dark-mode .navbar a:hover {
+    color: #63ceff; /* bright accent when hovering in dark mode */
+}
+#darkModeToggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #000; /* light mode icon color */
+    transition: color 0.3s;
+}
+
+body.dark-mode #darkModeToggle {
+    color: #f1f1f1; /* icon color in dark mode */
+}
+.navbar {
+    position: relative; /* so the nav-line can be positioned inside */
+}
+
+.nav-line {
+    position: absolute;
+    bottom: 0;
+    height: 4px;
+    width: 0; /* will be set dynamically */
+    background: rgb(36, 135, 233); /* underline color */
+    border-radius: 4px;
+    transition: left 0.35s ease, width 0.35s ease;
+}
+
+/* Moving background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        -45deg,
+        #02afff,
+        #2487e9,
+        #6fd3ff,
+        #1e3c72
+    );
+    background-size: 400% 400%;
+    animation: bgMove 20s ease infinite;
+    z-index: -1;
+    opacity: 0.25;
+}
+
+/* Dark mode background */
+body.dark-mode::before {
+    background: linear-gradient(
+        -45deg,
+        #0f2027,
+        #203a43,
+        #2c5364,
+        #000000
+    );
+    opacity: 0.4;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* ---------- Full Screen Floating Circles ---------- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container covers viewport */
+.bg-circles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Circles */
+.bg-circles span {
+    position: fixed; /* relative to viewport */
+    border-radius: 50%;
+    background: rgba(36, 135, 233, 0.08);
+    animation: float linear infinite;
+}
+
+/* Dark mode */
+body.dark-mode .bg-circles span {
+    background: rgba(100, 200, 255, 0.05);
+}
+
+/* Floating animation */
+@keyframes float {
+    0%   { transform: translate(0,0) rotate(0deg); }
+    25%  { transform: translate(60px,-40px) rotate(45deg); }
+    50%  { transform: translate(-50px,30px) rotate(90deg); }
+    75%  { transform: translate(40px,50px) rotate(135deg); }
+    100% { transform: translate(0,0) rotate(180deg); }
+}
+
+/* 20 circles with different sizes, positions, and durations */
+.bg-circles span:nth-child(1)  { width:80px;height:80px; top:5%; left:5%; animation-duration:30s; }
+.bg-circles span:nth-child(2)  { width:120px;height:120px; top:10%; left:80%; animation-duration:45s; }
+.bg-circles span:nth-child(3)  { width:60px;height:60px; top:40%; left:30%; animation-duration:35s; }
+.bg-circles span:nth-child(4)  { width:100px;height:100px; top:60%; left:10%; animation-duration:50s; }
+.bg-circles span:nth-child(5)  { width:90px;height:90px; top:80%; left:90%; animation-duration:40s; }
+.bg-circles span:nth-child(6)  { width:130px;height:130px; top:60%; left:60%; animation-duration:55s; }
+.bg-circles span:nth-child(7)  { width:70px;height:70px; top:15%; left:25%; animation-duration:32s; }
+.bg-circles span:nth-child(8)  { width:110px;height:110px; top:40%; left:50%; animation-duration:48s; }
+.bg-circles span:nth-child(9)  { width:50px;height:50px; top:80%; left:20%; animation-duration:38s; }
+.bg-circles span:nth-child(10) { width:140px;height:140px; top:35%; left:75%; animation-duration:60s; }
+.bg-circles span:nth-child(11) { width:90px;height:90px; top:45%; left:35%; animation-duration:42s; }
+.bg-circles span:nth-child(12) { width:60px;height:60px; top:25%; left:60%; animation-duration:33s; }
+.bg-circles span:nth-child(13) { width:100px;height:100px; top:75%; left:15%; animation-duration:50s; }
+.bg-circles span:nth-child(14) { width:120px;height:120px; top:55%; left:85%; animation-duration:55s; }
+.bg-circles span:nth-child(15) { width:70px;height:70px; top:5%; left:60%; animation-duration:36s; }
+.bg-circles span:nth-child(16) { width:90px;height:90px; top:85%; left:40%; animation-duration:44s; }
+.bg-circles span:nth-child(17) { width:50px;height:50px; top:65%; left:90%; animation-duration:30s; }
+.bg-circles span:nth-child(18) { width:110px;height:110px; top:20%; left:20%; animation-duration:48s; }
+.bg-circles span:nth-child(19) { width:130px;height:130px; top:40%; left:5%; animation-duration:52s; }
+.bg-circles span:nth-child(20) { width:60px;height:60px; top:90%; left:75%; animation-duration:36s; }
+
+#moreAboutBtn {
+    padding: 10px 20px;
+    background-color: rgb(36, 135, 233); /* main blue */
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(36, 135, 233, 0.4);
+}
+
+#moreAboutBtn:hover {
+    background-color: rgb(28, 100, 200); /* darker blue on hover */
+    box-shadow: 0 6px 14px rgba(28, 100, 200, 0.5);
+    transform: translateY(-2px); /* slight lift effect */
+}
+
+#moreAboutBtn:active {
+    transform: translateY(1px); /* pressed effect */
+    box-shadow: 0 2px 6px rgba(28, 100, 200, 0.5);
+}
+
+/* About Me Image Container */
+.about-img-container {
+    position: relative;
+    display: inline-block;
+    width: 200px;  /* adjust as needed */
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease;
+}
+
+/* Default Image */
+.about-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.4s ease;
+}
+
+/* Glow on hover */
+.about-img-container:hover {
+    box-shadow: 0 0 20px rgba(36, 135, 233, 0.8),
+                0 0 40px rgba(36, 135, 233, 0.5);
+}
+
+/* Alternate image on hover */
+.about-img-container img.hover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.about-img-container:hover img.hover-img {
+    opacity: 1;
+}
+/* Container for each image */
+.about-img-container {
+    position: relative;
+    display: inline-block;
+    width: 250px;  /* adjust size */
+    height: 250px;
+    margin: 12px;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+    background-color: rgba(36,135,233,0.05); /* slight background for glow to show */
+}
+
+/* Default image */
+.about-img-container img.main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.4s ease;
+}
+
+/* Alternate image */
+.about-img-container img.hover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Hover effect: glow, slight scale, show alternate */
+.about-img-container:hover {
+    box-shadow: 0 0 20px rgba(36, 135, 233, 0.8),
+                0 0 40px rgba(36, 135, 233, 0.6),
+                0 0 60px rgba(36, 135, 233, 0.4);
+    transform: scale(1.05);
+}
+
+.about-img-container:hover img.hover-img {
+    opacity: 1;
+}
+/* Fade out/in animation for content */
+#content {
+    transition: opacity 0.5s ease;
+    opacity: 1;
+}
+
+#content.fade-out {
+    opacity: 0;
+}
+/* Contact links hover effect */
+.contact a {
+    display: inline-block;      /* allows transform */
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact a:hover {
+    transform: scale(1.1);      /* slightly bigger */
+    color: #144bff;             /* optional: highlight on hover */
+}
+/* Typing effect */
+.home-title {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 4px solid #2487e9;
+    animation: typing 3s steps(30, end), blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: #2487e9; }
+}
+.feedback {
+    background-color: #02afff;
+    padding: 24px;
+    border-radius: 16px;
+    margin-top: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    color: white;
+}
+
+.feedback input,
+.feedback textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+.feedback button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1a5fb4;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.feedback button:hover {
+    transform: scale(1.05);
+    background-color: #163f7a;
+}
+.music-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.music-list li {
+    margin-bottom: 20px;
+}
+
+.spotify-embed {
+    width: 100%; /* full width of container */
+    height: 80px; /* can adjust height if needed */
+    border-radius: 12px;
+}
+.favorite-artist {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.artist-card {
+    width: 200px;
+    text-align: center;
+}
+
+.artist-media {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.artist-media img,
+.artist-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.4s ease;
+}
+
+.artist-media video {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.artist-media:hover video {
+    opacity: 1;
+}
+
+.artist-media:hover img {
+    opacity: 0;
+}
+/* Center the heading */
+.favorite-artist-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Center the artist cards */
+.favorite-artist {
+    display: flex;
+    justify-content: center; /* center horizontally */
+    gap: 20px;
+    flex-wrap: wrap; /* wrap on smaller screens */
+}
+.achievements-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.achievements-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.achievement-card {
+    width: 220px;
+    background-color: #02afff; /* your theme color */
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(36, 135, 233, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.achievement-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover; /* crops image without stretching */
+    transition: transform 0.3s;
+}
+
+.achievement-card h3 {
+    margin: 12px 0;
+    font-size: 1.1rem;
+    color: white;
+}
+
+.achievement-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(36, 135, 233, 0.6);
+}
+
+.achievement-card:hover img {
+    transform: scale(1.05);
+}
+/* Achievement cards (keep hover effect) */
+.achievement-card {
+    width: 220px;
+    background-color: #02afff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(36, 135, 233, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.achievement-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.achievement-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(36, 135, 233, 0.6);
+}
+
+.achievement-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Modal background */
+.modal {
+    display: none; /* hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8);
+}
+
+/* Modal image */
+.modal-content {
+    display: block;
+    margin: auto;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    animation: zoomIn 0.3s ease;
+}
+
+/* Close button */
+.modal .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Zoom animation */
+@keyframes zoomIn {
+    from {transform: scale(0.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.achievements-container, .about-container {
+    display: flex;
+    flex-wrap: wrap;       
+    justify-content: center; 
+    align-items: flex-start; 
+    gap: 24px;            
+}
+
+.achievement-card, .about-text, .about-img-container {
+    flex: 0 1 250px;       
+    text-align: center;    
+}
+
+.achievement-card img, .about-img-container img {
+    width: 100%;
+    max-width: 250px;    
+    height: 250px;
+    object-fit: cover;     
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.achievement-card img:hover, .about-img-container img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    justify-items: center;
+}
+
+.movie-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card img {
+    width: 150px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-card p {
+    font-weight: bold;
+    margin: 0;
+}
+
+.movie-card:hover img {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(91, 2, 255, 0.4);
+}
+
+.movie-card:hover p {
+    color: #5b02ff;
+}
+
+
